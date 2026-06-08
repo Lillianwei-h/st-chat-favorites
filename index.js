@@ -419,4 +419,5 @@ export async function init() {
         $(this).toggleClass('active', chatFileFilterActive);
         applyChatFileFilter();
     });
+
 }
