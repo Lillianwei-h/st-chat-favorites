@@ -1,5 +1,5 @@
 import { eventSource, event_types, saveSettingsDebounced } from '../../../../script.js';
-import { extension_settings, getContext, renderExtensionTemplateAsync } from '../../../extensions.js';
+import { extension_settings, getContext } from '../../../extensions.js';
 
 const EXT_NAME = 'chat-favorites';
 
@@ -342,7 +342,26 @@ export async function init() {
     const settings = getSettings();
 
     // Settings panel
-    const settingsHtml = $(await renderExtensionTemplateAsync('third-party/chat-favorites', 'settings'));
+    const settingsHtml = $(`
+        <div class="chat-favorites-settings">
+            <div class="inline-drawer">
+                <div class="inline-drawer-toggle inline-drawer-header">
+                    <b>Chat Favorites</b>
+                    <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+                </div>
+                <div class="inline-drawer-content">
+                    <label class="checkbox_label" for="chat_fav_msg_enabled">
+                        <input type="checkbox" id="chat_fav_msg_enabled">
+                        <small>Message favorites</small>
+                    </label>
+                    <label class="checkbox_label" for="chat_fav_file_enabled">
+                        <input type="checkbox" id="chat_fav_file_enabled">
+                        <small>Chat file favorites</small>
+                    </label>
+                </div>
+            </div>
+        </div>
+    `);
     $('#extensions_settings2').append(settingsHtml);
 
     $('#chat_fav_msg_enabled').prop('checked', settings.msgEnabled).on('change', function () {
